@@ -1,0 +1,216 @@
+{
+ "name": "Starke Marketing OS",
+ "nodes": [
+  {
+   "parameters": {
+    "pollTimes": {
+     "item": [
+      {
+       "mode": "everyMinute"
+      }
+     ]
+    },
+    "filters": {
+     "q": "label:RFQ OR subject:(quotation OR enquiry OR RFQ)"
+    }
+   },
+   "name": "Gmail RFQ",
+   "type": "n8n-nodes-base.gmailTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "={{ $env.ANTHROPIC_API_KEY }}"
+      },
+      {
+       "name": "anthropic-version",
+       "value": "2023-06-01"
+      },
+      {
+       "name": "content-type",
+       "value": "application/json"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,messages:[{role:'user',content:'Return ONLY JSON with keys product,size,quantity,application,company,urgency from this customer email: '+$json.snippet}]}) }}"
+   },
+   "name": "Claude extract",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    260,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const t=$json.content[0].text.replace(/```json|```/g,'').trim();let d={};try{d=JSON.parse(t)}catch(e){}\nconst mail=$('Gmail RFQ').first().json;\nreturn [{json:{name:(d.product||'RFQ')+' - '+(d.company||mail.From),email:mail.From,desc:JSON.stringify(d,null,1)}}];"
+   },
+   "name": "Shape lead",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    520,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "opportunity",
+    "operation": "create",
+    "name": "={{ $json.name }}",
+    "additionalFields": {
+     "email_from": "={{ $json.email }}",
+     "description": "={{ $json.desc }}"
+    }
+   },
+   "name": "Odoo CRM lead",
+   "type": "n8n-nodes-base.odoo",
+   "typeVersion": 1,
+   "position": [
+    780,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 9
+      }
+     ]
+    }
+   },
+   "name": "Monday 9am",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-api-key",
+       "value": "={{ $env.ANTHROPIC_API_KEY }}"
+      },
+      {
+       "name": "anthropic-version",
+       "value": "2023-06-01"
+      },
+      {
+       "name": "content-type",
+       "value": "application/json"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,messages:[{role:'user',content:'You write LinkedIn posts for Starke Plastics (PPH, PVDF, PP/PPs piping, rods, sheets) for Indian industrial buyers. Write 3 posts, each starting with the target keyword then a 1-2 sentence direct answer, then 3 bullets and a CTA. Mark any unverified technical claim with [VERIFY].'}]}) }}"
+   },
+   "name": "Claude draft posts",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    260,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "sales@yourdomain.com",
+    "subject": "Posts for approval (Monday)",
+    "message": "={{ $json.content[0].text }}"
+   },
+   "name": "Email for approval",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    520,
+    300
+   ]
+  }
+ ],
+ "connections": {
+  "Gmail RFQ": {
+   "main": [
+    [
+     {
+      "node": "Claude extract",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Claude extract": {
+   "main": [
+    [
+     {
+      "node": "Shape lead",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Shape lead": {
+   "main": [
+    [
+     {
+      "node": "Odoo CRM lead",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Monday 9am": {
+   "main": [
+    [
+     {
+      "node": "Claude draft posts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Claude draft posts": {
+   "main": [
+    [
+     {
+      "node": "Email for approval",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {}
+}

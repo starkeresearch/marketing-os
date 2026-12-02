@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starke Plastics · Marketing OS</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--card:#fff;--tx:#14202b;--mu:#5b6b7a;--bd:#dde3e9;--ac:#0b6e6e;--ac2:#e8f4f4;--ok:#1a7f4b;--wa:#b26a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1519;--card:#172027;--tx:#e8eef2;--mu:#93a4b2;--bd:#2a3742;--ac:#4cc3c3;--ac2:#14302f;--ok:#4cc98a;--wa:#e0a040}}
+:root[data-theme="dark"]{--bg:#0f1519;--card:#172027;--tx:#e8eef2;--mu:#93a4b2;--bd:#2a3742;--ac:#4cc3c3;--ac2:#14302f;--ok:#4cc98a;--wa:#e0a040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 8px;max-width:1100px;margin:auto}h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mu)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:1100px;margin:auto}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:7px 14px;cursor:pointer;white-space:nowrap;font:inherit}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1100px;margin:auto;padding:8px 16px 40px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}.c h3{margin:0 0 6px;font-size:16px}
+.mu{color:var(--mu);font-size:13px}.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:10px;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}
+h2{font-size:18px;margin:20px 0 8px}.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--mu);font-weight:600}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}.btn.s{background:var(--ac2);color:var(--ac);padding:4px 10px;font-size:13px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px;width:100%}
+textarea{min-height:170px}label{font-size:13px;color:var(--mu);display:block;margin:8px 0 3px}
+.st{border-radius:10px;padding:2px 9px;font-size:12px;cursor:pointer;border:0}.st0{background:var(--bd);color:var(--tx)}.st1{background:var(--wa);color:#fff}.st2{background:var(--ok);color:#fff}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.step{display:flex;gap:10px;align-items:flex-start}.n{background:var(--ac);color:#fff;border-radius:50%;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+.hum{color:var(--wa);font-weight:600;font-size:12px}.ai{color:var(--ac);font-weight:600;font-size:12px}
+.chk{display:flex;gap:8px;padding:4px 0}.chk input{width:auto;margin-top:4px}
+</style></head><body>
+<header><h1>Starke Plastics · Marketing Operating System</h1>
+<p>Industrial piping and plastics marketing run as four connected workflows: Claude drafts, humans approve, Odoo 19 records everything.</p></header>
+<nav id="nav"></nav><main id="m"></main>
+<script>
+var T=[["aud","Audience"],["soc","Social"],["seo","SEO / AEO"],["ads","Google Ads"],["po","Email → PO"],["ag","Agents"],["map","30-60-90"],["kpi","KPIs"]];
+var S={tab:"aud",done:{},post:{}};
+try{var s=localStorage.getItem("smos");if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem("smos",JSON.stringify({tab:S.tab,done:S.done,post:S.post}))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function tbl(h,r){return '<div class="w"><table><tr>'+h.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr>"+r.map(function(x){return"<tr>"+x.map(function(y){return"<td>"+y+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function tags(a){return a.map(function(x){return'<span class="tag">'+x+"</span>"}).join("")}
+function cp(t,b){try{navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}}
+
+var PERS=[
+["Plant / maintenance head","Chemical, pharma and dye plants (Vapi, Ankleshwar, Dahej, Vadodara belts)","Leaks, corrosion failures, unplanned shutdowns","Chemical resistance proof, service life, quick technical answer",["PVDF for HCl","PPH chemical resistance"]],
+["Procurement manager","Any process plant, 20–500 crore units","Price comparison, delivery time, vendor reliability","Fast quotation, COA with dispatch, payment terms",["PPH pipe price","PVDF pipe supplier India"]],
+["Design / EPC engineer","EPC firms, consultants, water and effluent projects","Material selection, standards, pressure and temperature ratings","Datasheets, fittings range, approved-vendor listing",["PPH vs CPVC","PP pipe pressure rating"]],
+["Owner / MD (mid-size unit)","Specialty chemical, fertilizer, textile processing, ETP/STP","Cost of ownership, trusted local supplier","Case studies, certifications, direct access to a decision maker",["PVDF vs PPH cost","corrosion resistant piping"]],
+["Fabricator / distributor","Tank, scrubber and equipment fabricators; industrial traders","Stock availability for sheets and rods, cut-to-size","Stock lists, welding rods, quick dispatch",["PP sheet supplier","PPS rod supplier"]]];
+var SEG=["Specialty and agro chemicals","Pharma and API","Water, effluent (ETP/STP), desalination","Fertilizers and acid handling","Textile and dye processing","Semiconductor and ultra-pure water (PVDF)","Pickling, plating and metal finishing","Scrubbers, tanks and fabricators (sheets, rods)"];
+var JRN=[["Problem aware","corrosion in metal or FRP lines, leakage, short life","Educational posts, comparison guides"],["Solution aware","PPH vs PVDF vs CPVC","Direct-answer FAQs, chemical resistance tool"],["Vendor shortlist","manufacturer near me, price, approvals","Landing pages, listings, case studies"],["RFQ","spec, quantity, deadline","Fast quote form, WhatsApp, email-to-lead"],["Repeat buyer","reorder, payment, COA","Reorder reminders, dispatch updates"]];
+
+var POSTS=[["Education","PPH vs PVDF: which pipe for acids?","PPH vs PVDF","LinkedIn"],["Application","PVDF piping for hydrochloric acid lines","PVDF piping for HCl","LinkedIn"],["Proof","Why every dispatch ships with a COA","PPH pipe COA","LinkedIn"],["Product","PP and PPs sheets for scrubbers and tanks","PP sheet for scrubber","Instagram"],["Education","How butt fusion welding of PPH pipes works","PPH butt fusion welding","YouTube"],["Application","Piping for effluent treatment plants","PPH pipe for ETP","LinkedIn"],["FAQ","How long does PPH piping last?","PPH piping lifespan","LinkedIn"],["Product","Solid PP and PPS rods: where they are used","PP rod uses","Instagram"],["Proof","Customer story: replacing FRP with PPH","PPH vs FRP","LinkedIn"],["Education","PVDF for ultra-pure water systems","PVDF pipe for UPW","LinkedIn"],["FAQ","How to request a quote for industrial piping","piping RFQ India","LinkedIn"],["Application","Acid storage and transfer: material checklist","acid transfer piping","YouTube"]];
+var ANS={"PPH vs PVDF":"PVDF handles stronger acids, solvents and higher temperatures; PPH is the economical choice for many acids and alkalis at moderate temperatures. Choose by chemical, temperature and pressure.","PVDF piping for HCl":"Yes. PVDF has excellent resistance to hydrochloric acid and is widely used for aggressive acid lines, including at elevated temperatures.","PPH pipe COA":"A COA documents material and test results for the batch you receive, so your QC team can trace and verify what was dispatched."};
+function direct(k){return ANS[k]||"[Direct answer in 1–2 sentences, verified by the technical team against the datasheet]"}
+
+var KW=[["PPH piping system manufacturer India","/pph-piping-system","Product","Product + Organization schema, spec table, RFQ form"],["PVDF piping system supplier","/pvdf-piping-system","Product","Chemical resistance table, FAQPage"],["PP / PPs piping and ducting","/pp-pps-piping","Product","FAQPage, applications"],["PP sheet, PPS rod, industrial plastic rods","/solid-rods-sheets","Product","Stock sizes table, cut-to-size CTA"],["PPH vs PVDF vs CPVC","/guides/pph-vs-pvdf","Guide","Comparison table, direct answer in first 40 words"],["Chemical resistance chart PPH PVDF","/tools/chemical-resistance","Tool","Lead capture, Dataset-style table"],["Piping for ETP and effluent plants","/applications/effluent-treatment","Application","Case study, FAQPage"],["Acid handling piping for chemical plants","/applications/acid-handling","Application","FAQPage, HowTo"],["Piping supplier Gujarat (Vapi, Dahej, Ankleshwar)","/locations/gujarat","Local","LocalBusiness schema, Google Business Profile"]];
+var SEOS=[["Audit","Crawl, speed, indexing, existing rankings, competitor gap"],["Keyword → page map","One primary keyword per page, no cannibalisation"],["On-page + schema","Organization, Product, FAQPage, BreadcrumbList; title, H1, internal links"],["FAQ + direct answers","Question as H2, answer in first 40–60 words, then detail"],["Listings + backlinks","IndiaMART, TradeIndia, Google Business Profile, industry associations, ETP and chemical portals"],["Monthly refresh","Update top 10 pages, add 4 FAQs, fix decay"],["AI-citation check","Ask ChatGPT, Perplexity, Gemini and AI Overviews target questions; log whether Starke is cited"]];
+var AIQ=["Which companies make PPH piping systems in India?","PVDF vs PPH pipe for hydrochloric acid","Best piping material for effluent treatment plants","Where to buy PP sheets and PPS rods in Gujarat?"];
+
+var CAMP=[["Search – Products","PPH piping, PVDF piping, PP sheet, PPS rod (exact and phrase)","RFQ page per product","High intent"],["Search – Applications","acid piping, ETP piping, chemical transfer lines","Application RFQ page","Mid funnel"],["Search – Brand","starke plastics","Home + RFQ","Protect brand"],["Remarketing","Visitors who viewed products but did not submit RFQ","Case study, then RFQ","Recapture"]];
+var PO=[
+["Customer email","Mail alias to CRM (Odoo mail gateway)","ai","Agent reads email, extracts product, size, quantity, application; creates lead"],
+["CRM lead","Odoo CRM, source/UTM/GCLID fields","ai","Agent scores lead and drafts reply; sales confirms"],
+["Quotation","Sales → Quotations, templates and PDF","hum","Agent drafts, salesperson approves price"],
+["PO received","Customer PO attached to quotation","hum","Agent matches PO to quote, flags mismatch"],
+["Sales order","Confirm quotation, stock check","ai","Auto-confirm when PO matches quote"],
+["Acknowledgement","Email template with delivery date","ai","Auto-send on confirmation"],
+["Dispatch + COA","Delivery order, QC COA attached (Quality module)","hum","QC releases COA, system emails it with dispatch"],
+["Invoice","Invoicing from delivered quantities","ai","Draft invoice, accounts approves"],
+["Payment reminders","Automated follow-ups by due date","ai","Polite sequence, then escalate to a human"]];
+var AG=[
+["Research Agent","Monthly","Scans competitor pages, SERPs and customer questions","Marketing lead reviews summary"],
+["Content Agent","Weekly","Drafts 3 posts per week: keyword first, direct answer second","Human approves every post"],
+["Scheduler","On approval","Pushes approved posts to Buffer or Odoo Social with UTM tags","None, after approval"],
+["SEO/AEO Agent","Monthly","Audits pages, proposes FAQs, runs AI-citation checks","Human publishes"],
+["Ads Agent","Weekly","Reviews search terms, drafts negatives, flags CPC spikes","Human approves budget changes"],
+["Lead Agent","Real time","Email to CRM lead, enrichment, lead scoring, first reply draft","Sales approves send"],
+["PO Agent","Real time","Matches PO to quotation, drives order, dispatch, invoice steps","Human approves price and COA"],
+["Reporting Agent","Weekly","One-page summary: spend, leads, RFQs, POs won, revenue","Reviewed in weekly meeting"]];
+var RM=[["Days 1–30 · Setup",["Audit website, GA4, Search Console","Install tracking: GA4, Google Ads tag, GCLID and UTM hidden fields","Build Odoo CRM fields: source, medium, campaign, GCLID","Configure email alias to lead, quotation templates, COA template","Create keyword-to-page map and 4 RFQ landing pages","Connect Buffer or Odoo Social; 4-week content calendar approved"]],
+["Days 31–60 · Launch",["Publish product, guide and FAQ pages with schema","Launch Search campaigns (products, applications, brand)","Start social posting, 3 per week, human approval flow","Submit IndiaMART, TradeIndia, Google Business Profile listings","Turn on PO agent: acknowledgement and dispatch with COA","Start remarketing audiences"]],
+["Days 61–90 · Optimise",["Import PO-won offline conversions to Google Ads","Cut weak keywords, scale high RFQ-to-PO terms","Refresh top pages, add FAQs, run AI-citation check","Double down on best-performing post topics","Automate payment reminders","90-day review and next quarter plan"]]];
+var KPI=[["Social","Posts approved on time","90%+"],["Social","Leads with UTM source in CRM","100%"],["SEO","Pages ranking top 10 for mapped keywords","Track monthly"],["AEO","Target questions where Starke is cited by AI","Track monthly"],["Ads","Cost per RFQ","Set baseline in month 2"],["Ads","Cost per PO won","Baseline then reduce"],["Pipeline","Email to quotation time","Under 1 working day"],["Pipeline","Dispatches with COA attached","100%"]];
+
+function render(){
+  $("nav").innerHTML=T.map(function(t){return'<button data-t="'+t[0]+'" class="'+(S.tab==t[0]?"on":"")+'">'+t[1]+"</button>"}).join("");
+  var h="";
+  if(S.tab=="aud"){h='<h2>Who buys: five personas</h2><div class="g">'+PERS.map(function(p){return'<div class="c"><h3>'+p[0]+'</h3><div class="mu">'+p[1]+'</div><p><b>Pain:</b> '+p[2]+'</p><p><b>Needs:</b> '+p[3]+'</p>'+tags(p[4])+"</div>"}).join("")+'</div><h2>Target industries</h2><div class="c">'+tags(SEG)+'</div><h2>Buyer journey and content map</h2>'+tbl(["Stage","Search or need","Starke content"],JRN)+'<p class="mu">Audience profile is built from industry knowledge of Indian process-industry buyers. Validate with your last 50 enquiries in Odoo CRM, then refine.</p>'}
+  if(S.tab=="soc"){h='<h2>4-week content calendar</h2><p class="mu">Click status to move Draft → Approved → Scheduled. Every post starts with the keyword and a direct answer.</p><div class="w"><table><tr><th>Wk</th><th>Pillar</th><th>Topic</th><th>Keyword</th><th>Channel</th><th>Status</th><th></th></tr>'+POSTS.map(function(p,i){var s=S.post[i]||0;return"<tr><td>"+(Math.floor(i/3)+1)+"</td><td>"+p[0]+"</td><td>"+p[1]+"</td><td>"+p[2]+"</td><td>"+p[3]+'</td><td><button class="st st'+s+'" data-p="'+i+'">'+["Draft","Approved","Scheduled"][s]+'</button></td><td><button class="btn s" data-d="'+i+'">Write</button></td></tr>'}).join("")+'</table></div><h2>Post drafter</h2><div class="c"><label>Base URL (landing page)</label><input id="u" value="https://www.example.com/rfq"><label>Keyword</label><input id="k" value="PPH vs PVDF"><label>Direct answer</label><textarea id="a" style="min-height:70px"></textarea><div style="margin-top:8px"><button class="btn" id="mk">Build post</button> <button class="btn s" id="cpb">Copy</button></div><label>Output (with UTM link)</label><textarea id="o"></textarea></div>'}
+  if(S.tab=="seo"){h='<h2>Keyword → page map</h2>'+tbl(["Target keyword","Page","Type","On-page and schema"],KW)+'<h2>Process</h2><div class="g">'+SEOS.map(function(x,i){return'<div class="c step"><span class="n">'+(i+1)+'</span><div><b>'+x[0]+'</b><div class="mu">'+x[1]+"</div></div></div>"}).join("")+'</div><h2>AI-citation check questions</h2><div class="c">'+AIQ.map(function(q){return'<div class="chk">• '+q+"</div>"}).join("")+'<div class="mu">Run monthly in ChatGPT, Perplexity, Gemini and Google AI Overviews. Log if Starke is named and which competitor is.</div></div>'}
+  if(S.tab=="ads"){h='<h2>Campaign structure</h2>'+tbl(["Campaign","Keywords / audience","Landing page","Role"],CAMP)+'<h2>Tracking loop</h2><div class="c"><b>Ad click</b> → RFQ page (hidden GCLID + UTM fields) → <b>Odoo CRM lead</b> → quotation → <b>PO won</b> → offline conversion import to Google Ads (use GCLID, conversion time, value). Google then optimises for POs, not just forms.</div><h2>UTM builder</h2><div class="c"><label>URL</label><input id="bu" value="https://www.example.com/pph-piping-system"><div class="g"><div><label>Source</label><input id="us" value="linkedin"></div><div><label>Medium</label><input id="um" value="social"></div><div><label>Campaign</label><input id="uc" value="pph-vs-pvdf"></div></div><p><button class="btn" id="ub">Build link</button> <button class="btn s" id="uc2">Copy</button></p><input id="ur" readonly></div>'}
+  if(S.tab=="po"){h='<h2>Email → PO in Odoo 19</h2><p class="mu"><span class="ai">AUTO</span> = agent does it. <span class="hum">HUMAN</span> = approval required.</p><div class="g">'+PO.map(function(x,i){return'<div class="c step"><span class="n">'+(i+1)+'</span><div><b>'+x[0]+'</b> <span class="'+x[2]+'">'+(x[2]=="ai"?"AUTO":"HUMAN")+'</span><div class="mu">'+x[1]+'</div><div style="margin-top:4px">'+x[3]+"</div></div></div>"}).join("")+"</div>"}
+  if(S.tab=="ag"){h='<h2>Agent team</h2><div class="g">'+AG.map(function(a,i){return'<div class="c"><h3>'+a[0]+'</h3><div class="mu">'+a[1]+"</div><p>"+a[2]+'</p><div class="hum">Gate: '+a[3]+'</div><p><button class="btn s" data-a="'+i+'">Copy prompt</button></p></div>'}).join("")+"</div>"}
+  if(S.tab=="map"){var tot=0,dn=0;RM.forEach(function(r,i){r[1].forEach(function(_,j){tot++;if(S.done[i+"-"+j])dn++})});h='<h2>Progress: '+dn+" of "+tot+'</h2><div class="bar"><i style="width:'+(dn/tot*100)+'%"></i></div>'+RM.map(function(r,i){return"<h2>"+r[0]+'</h2><div class="c">'+r[1].map(function(x,j){return'<label class="chk" style="color:var(--tx);font-size:15px;margin:0"><input type="checkbox" data-c="'+i+"-"+j+'" '+(S.done[i+"-"+j]?"checked":"")+">"+x+"</label>"}).join("")+"</div>"}).join("")}
+  if(S.tab=="kpi"){h='<h2>Weekly scorecard</h2>'+tbl(["Area","Metric","Target"],KPI)+'<p class="mu">Set baselines in month 1; targets are placeholders until you have real data.</p>'}
+  $("m").innerHTML=h;
+  if(S.tab=="soc")$("a").value=direct("PPH vs PVDF");
+}
+function mkPost(){var k=$("k").value,a=$("a").value,u=$("u").value;var l=u+(u.indexOf("?")>0?"&":"?")+"utm_source=linkedin&utm_medium=social&utm_campaign="+encodeURIComponent(k.toLowerCase().replace(/\s+/g,"-"));$("o").value=k+": "+a+"\n\nWhat to check before you choose:\n• Chemical and concentration\n• Operating temperature and pressure\n• Joining method and standards\n\nNeed a quote or a datasheet? Send your specification: "+l+"\n\n#PPH #PVDF #IndustrialPiping #ChemicalProcessing"}
+document.addEventListener("click",function(e){var t=e.target,d=t.dataset;
+ if(d.t){S.tab=d.t;save();render();return}
+ if(d.p!==undefined){S.post[d.p]=((S.post[d.p]||0)+1)%3;save();render();return}
+ if(d.d!==undefined){var p=POSTS[d.d];$("k").value=p[2];$("a").value=direct(p[2]);mkPost();$("o").scrollIntoView({behavior:"smooth"});return}
+ if(t.id=="mk")mkPost();
+ if(t.id=="cpb")cp($("o").value,t);
+ if(t.id=="ub"){var b=$("bu").value;$("ur").value=b+(b.indexOf("?")>0?"&":"?")+"utm_source="+encodeURIComponent($("us").value)+"&utm_medium="+encodeURIComponent($("um").value)+"&utm_campaign="+encodeURIComponent($("uc").value)}
+ if(t.id=="uc2")cp($("ur").value,t);
+ if(d.a!==undefined){var a=AG[d.a];cp("You are the "+a[0]+" for Starke Plastics (PPH, PVDF, PP/PPs piping, solid rods and sheets; Indian industrial buyers). Task: "+a[2]+". Cadence: "+a[1]+". Rules: be factual, keyword and direct answer first, flag anything unverified. Human gate: "+a[3]+".",t)}
+ if(d.c){S.done[d.c]=t.checked;save();render()}
+});
+render();
+</script></body></html>
